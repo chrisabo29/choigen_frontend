@@ -1,0 +1,124 @@
+:root {
+  --button-transition: 180ms ease;
+  --button-lift: -1px;
+  --button-press: 1px;
+}
+
+:where(button, .ui-button, .ui-button-action) {
+  --button-hover-bg: var(--button-soft-hover);
+  --button-hover-ink: var(--button-accent);
+  --button-hover-shadow: inset 0 0 0 1px color-mix(in srgb, var(--button-hover-ink) 48%, transparent);
+  --button-hover-offset: 0;
+  transition: background-color var(--button-transition), color var(--button-transition),
+    border-color var(--button-transition), box-shadow var(--button-transition),
+    translate var(--button-transition);
+}
+
+.ui-button--primary {
+  color: var(--primary-ink);
+  background: var(--primary);
+  --button-hover-bg: var(--button-primary-hover);
+  --button-hover-ink: var(--primary-ink);
+  --button-active-bg: var(--button-primary-active);
+  --button-hover-shadow: 0 4px 12px color-mix(in srgb, var(--button-accent) 28%, transparent);
+  --button-hover-offset: var(--button-lift);
+}
+
+.ui-button--outline {
+  border: 1px solid var(--button-accent);
+  color: var(--button-accent);
+  background: var(--button-outline-bg);
+}
+
+.ui-button--secondary {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: var(--surface);
+}
+
+.ui-button--danger {
+  color: var(--danger-fill-ink);
+  background: var(--danger-fill);
+  --button-hover-bg: var(--danger-hover);
+  --button-active-bg: var(--danger-active);
+  --button-hover-ink: var(--danger-fill-ink);
+}
+
+:where(.catalog-toolbar__search button) {
+  border-radius: var(--radius-sm);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(button, .ui-button, .ui-button-action):not(.ui-link, .ui-button--remove, :disabled, [aria-disabled='true'], [aria-busy='true']):hover {
+    background-color: var(--button-hover-bg);
+    color: var(--button-hover-ink);
+    border-color: var(--button-hover-ink);
+    box-shadow: var(--button-hover-shadow);
+    translate: 0 var(--button-hover-offset);
+  }
+
+  .ui-button--remove:not(:disabled, [aria-disabled='true'], [aria-busy='true']):hover {
+    color: var(--button-accent);
+  }
+}
+
+:is(button, .ui-button, .ui-button-action):not(.ui-link, .ui-button--remove, :disabled, [aria-disabled='true'], [aria-busy='true']):active {
+  background-color: var(--button-active-bg, var(--button-hover-bg));
+  color: var(--button-hover-ink);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--button-hover-ink) 48%, transparent);
+  translate: 0 var(--button-press);
+}
+
+:is(button, .ui-button, .ui-button-action):focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 3px;
+}
+
+:is(button, .ui-button, .ui-button-action):is(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.ui-button:is(:disabled, [aria-disabled='true']) {
+  color: var(--button-disabled-ink);
+  background-color: var(--button-disabled-bg);
+  border-color: var(--border);
+  opacity: 1;
+}
+
+:is(button, .ui-button, .ui-button-action)[aria-busy='true'] {
+  cursor: progress;
+  opacity: 1;
+}
+
+:where(button, .ui-button, .ui-button-action):where([aria-busy='true']) {
+  position: relative;
+}
+
+:where(button, .ui-button, .ui-button-action)[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 28% 4px;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  pointer-events: none;
+  animation: button-progress 900ms ease-in-out infinite alternate;
+}
+
+@keyframes button-progress {
+  from { transform: scaleX(.38); opacity: .55; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --button-transition: 0s;
+    --button-lift: 0px;
+    --button-press: 0px;
+  }
+
+  :where(button, .ui-button, .ui-button-action)[aria-busy='true']::after {
+    animation: none;
+  }
+}

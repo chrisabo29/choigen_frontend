@@ -1,0 +1,79 @@
+:root[data-theme='light'] {
+  accent-color: var(--accent-text);
+}
+
+[data-theme='light'] .site-shell__decoration {
+  opacity: .13;
+}
+
+[data-theme='light'] .brand-logo > img {
+  filter: url('#choigen-light-logo');
+}
+
+[data-theme='light'] .decision-page__restart .ui-button img {
+  filter: var(--icon-green-filter);
+}
+
+[data-theme='light'] .step-navigation > [aria-current] .step-navigation__track img {
+  display: none;
+}
+
+[data-theme='light'] .step-navigation > [aria-current] .step-navigation__track::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  inline-size: 11px;
+  block-size: 11px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+[data-theme='light'] .step-navigation > [aria-disabled='true'] .step-navigation__track img {
+  filter: var(--icon-green-filter);
+}
+
+[data-theme='light'] :is(.home-search > img, .catalog-toolbar__search img, .select-control > img) {
+  filter: var(--icon-white-filter);
+}
+
+[data-theme='light'] :is(.back-link img, .history-filters .ui-input > img) {
+  filter: var(--icon-muted-filter);
+}
+
+[data-theme='light'] .catalog-toolbar__search input::placeholder {
+  color: var(--muted);
+}
+
+[data-theme='light'] :is(.home-search, .catalog-toolbar, .ui-input):focus-within,
+[data-theme='light'] .ui-control:focus {
+  border-color: var(--primary);
+}
+
+[data-theme='light'] .ui-input:has(input[aria-invalid='true']) {
+  border-color: var(--error);
+}
+
+[data-theme='light'] .ui-input:has(input[aria-invalid='true']):focus-within {
+  outline: 2px solid var(--error);
+  outline-offset: 2px;
+}
+
+[data-theme='light'] :is(.ui-control, .ui-input input):disabled {
+  color: var(--disabled);
+}
+
+[data-theme='light'] .catalog-card--selection[data-selected='true'] {
+  background: var(--primary-tint);
+}
+
+[data-theme='light'] :is(.catalog-card, .category-card):focus-within {
+  box-shadow: var(--card-hover-shadow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme='light'] :is(.catalog-card, .category-card):hover {
+    background: var(--primary-tint);
+    box-shadow: var(--card-hover-shadow);
+  }
+}

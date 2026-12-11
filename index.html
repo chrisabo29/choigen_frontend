@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem('choigen-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+        }
+      } catch {
+        // Keep the default theme when storage is unavailable.
+      }
+    </script>
+    <link rel="icon" type="image/png" href="/src/assets/choigen_icon.png" />
+    <title>ChoiGen</title>
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+      <filter id="choigen-light-logo" color-interpolation-filters="sRGB">
+        <!-- Subtract the neutral channel so the wordmark turns black and the green mark stays green. -->
+        <feColorMatrix values="0 0 0 0 0  -1 1 0 0 0  -1 0 1 0 0  0 0 0 1 0" />
+      </filter>
+    </svg>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
