@@ -153,6 +153,9 @@
 .decision-card__details li > svg {
   flex: none;
 }
+.decision-page .decision-card__details li > svg {
+  color: var(--accent-text);
+}
 .decision-card__bulb {
   flex: none;
   inline-size: 21px;

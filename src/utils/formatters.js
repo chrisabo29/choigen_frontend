@@ -1,6 +1,5 @@
 const priceFormatter = new Intl.NumberFormat('vi-VN', {
-  style: 'currency',
-  currency: 'VND',
+  style: 'decimal',
   maximumFractionDigits: 2,
 })
 const salesFormatter = new Intl.NumberFormat('vi-VN')

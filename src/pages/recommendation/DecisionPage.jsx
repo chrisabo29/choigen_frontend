@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { designAsset } from '../../assets/design.js'
 import Button from '../../components/common/Button.jsx'
@@ -52,7 +53,7 @@ function DraftDecision({ products, ranking }) {
 
   return (
     <>
-      <DecisionCards products={rankedProducts} />
+      <DecisionCards products={rankedProducts} specificationIcon={Check} />
       <form className="decision-page__save" onSubmit={submit}>
         <label htmlFor="decision-note">Ghi chú lựa chọn</label>
         <textarea id="decision-note" className="ui-control" placeholder="Ghi chú của bạn (không bắt buộc)"

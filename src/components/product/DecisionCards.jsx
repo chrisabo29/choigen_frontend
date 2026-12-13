@@ -8,7 +8,7 @@ import Stars from './Stars.jsx'
 
 const scoreFormatter = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 })
 
-export default function DecisionCards({ products }) {
+export default function DecisionCards({ products, specificationIcon: SpecificationIcon = Info }) {
   return (
     <ol className="decision-cards">
       {products.map((product, index) => {
@@ -34,7 +34,7 @@ export default function DecisionCards({ products }) {
                 <>
                   <h3><span className="decision-card__bulb" aria-hidden="true" /> THÔNG SỐ NỔI BẬT</h3>
                   <ul>{specifications.map(([label, value]) => (
-                    <li key={label}><Info size={18} strokeWidth={2.5} aria-hidden="true" />{label} · {displaySpecification(value)}</li>
+                    <li key={label}><SpecificationIcon size={18} strokeWidth={2.5} aria-hidden="true" />{label} · {displaySpecification(value)}</li>
                   ))}</ul>
                 </>
               )}
