@@ -18,7 +18,10 @@ function formatRating(rating) {
   if (!Number.isFinite(count) || count <= 0 || rating?.average_rating == null || !Number.isFinite(average)) {
     return 'Chưa có đánh giá'
   }
-  return <span className="comparison-table__rating">{average.toFixed(1)} ★ ({reviewCountFormatter.format(count)})</span>
+
+  const formattedCount = reviewCountFormatter.format(count).replace('K', 'k')
+  
+  return <span className="comparison-table__rating">{average.toFixed(1)} ★ ({formattedCount})</span>
 }
 
 function ComparisonTable({ items }) {
@@ -31,7 +34,7 @@ function ComparisonTable({ items }) {
     ...attributes.map((label) => ({
       label, values: specifications.map((spec) => displaySpecification(spec.get(label))),
     })),
-    { label: 'Số lượt bán', values: products.map((product) => formatSalesCount(product.sales_count, 'K') ?? 'Chưa có dữ liệu') },
+    { label: 'Tổng số lượt bán', values: products.map((product) => formatSalesCount(product.sales_count, 'k') ?? 'Chưa có dữ liệu') },
     { label: 'Giá bán', values: products.map((product) => formatPrice(product.price)) },
   ]
 

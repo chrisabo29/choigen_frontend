@@ -25,8 +25,8 @@ export default function DecisionCards({ products }) {
             <div className="decision-card__product">
               {product.brand?.name && <small>{product.brand.name}</small>}
               <h2>{product.name}</h2>
-              <p>Giá {formatPrice(product.price)}</p>
-              {Number.isFinite(product.finalScore) && <small>Điểm tổng {scoreFormatter.format(product.finalScore)}/100</small>}
+              <p>Giá: {formatPrice(product.price)}</p>
+              {Number.isFinite(product.finalScore) && <small>Điểm tổng: {scoreFormatter.format(product.finalScore)}/100</small>}
               {sales !== null && <small>Tổng số lượt bán: {sales}</small>}
             </div>
             <div className="decision-card__details">

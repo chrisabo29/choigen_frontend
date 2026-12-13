@@ -11,7 +11,7 @@ const decimalThousandsFormatter = new Intl.NumberFormat('vi-VN', {
 export function formatPrice(price) {
   if (price == null || (typeof price === 'string' && price.trim() === '')) return 'Chưa có giá'
   const amount = Number(price)
-  return Number.isFinite(amount) ? priceFormatter.format(amount) : 'Chưa có giá'
+  return Number.isFinite(amount) ? `${priceFormatter.format(amount)} đ` : 'Chưa có giá'
 }
 
 export function formatSalesCount(count, suffix = 'k') {
