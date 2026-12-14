@@ -175,6 +175,15 @@
   flex: 1;
   min-width: 0;
 }
+:is(.home-search, .catalog-toolbar__search) input:focus {
+  outline: none;
+  caret-color: var(--focus-outline);
+}
+.home-search:has(input:focus),
+.catalog-toolbar:has(.catalog-toolbar__search input:focus) {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: -1px;
+}
 .catalog-toolbar__search button, .catalog-toolbar__search img {
   flex: none;
 }

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { queryKeys } from '../../query/queryKeys.js'
 import { getTopSellingCategories, getTopSellingProductByCategory } from '../../services/productService.js'
+import { useComparisonStore } from '../../stores/comparisonStore.js'
 import QueryContent from '../common/QueryContent.jsx'
 import ProductImage from './ProductImage.jsx'
 
@@ -27,6 +28,7 @@ function TopSellingProduct({ query, product }) {
 }
 
 function TopSellingCard({ category, compact }) {
+  const setSearchKeyword = useComparisonStore((state) => state.setSearchKeyword)
   const query = useQuery({
     queryKey: queryKeys.topSellingProduct(category),
     queryFn: ({ signal }) => getTopSellingProductByCategory(category, signal),
@@ -34,7 +36,12 @@ function TopSellingCard({ category, compact }) {
   const product = !query.isError && query.data?.product_group === category ? query.data : null
   const catalogUrl = '/compare/select?' + new URLSearchParams({ keyword: category })
   const label = compact ? product?.name ?? category : category
-  const link = <Link className="top-selling-card__group" to={catalogUrl} title={compact ? label : undefined}>
+  const link = <Link className="top-selling-card__group" to={catalogUrl} title={compact ? label : undefined}
+      onClick={(event) => {
+        if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+          setSearchKeyword(category, { restart: true })
+        }
+      }}>
     {compact ? <span className="top-selling-card__name">{label}</span> : label}
   </Link>
 

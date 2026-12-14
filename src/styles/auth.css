@@ -116,10 +116,7 @@
   align-items: center;
 }
 .auth-card__options input {
-  appearance: none;
-  background: var(--field);
-  border: 1px solid var(--strong-border);
-  border-radius: var(--radius-sm);
+  accent-color: var(--accent-text);
   width: 18px;
   height: 18px;
 }

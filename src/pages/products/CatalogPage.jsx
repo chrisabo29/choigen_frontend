@@ -5,6 +5,7 @@ import { designAsset } from '../../assets/design.js'
 import Pagination from '../../components/common/Pagination.jsx'
 import QueryContent from '../../components/common/QueryContent.jsx'
 import SelectControl from '../../components/common/SelectControl.jsx'
+import { MAX_SEARCH_INPUT_LENGTH } from '../../utils/constants.js'
 import AdBanner from '../../components/product/AdBanner.jsx'
 import CatalogCard from '../../components/product/CatalogCard.jsx'
 import SelectionSidebar from '../../components/product/SelectionSidebar.jsx'
@@ -23,28 +24,31 @@ const sorts = {
 
 export default function CatalogPage() {
   const [params, setParams] = useSearchParams()
-  const searchKeyword = params.get('keyword')
-  const keyword = (searchKeyword ?? '').trim().slice(0, 255)
+  const keyword = (params.get('keyword') ?? '').trim()
   const setSearchKeyword = useComparisonStore((state) => state.setSearchKeyword)
   useLayoutEffect(() => {
-    // A bare catalog link can return from the comparison flow without submitting a search.
-    if (searchKeyword !== null) setSearchKeyword(keyword)
-  }, [keyword, searchKeyword, setSearchKeyword])
+    setSearchKeyword(keyword)
+  }, [keyword, setSearchKeyword])
   const requestedPage = Number(params.get('page'))
   const page = Number.isInteger(requestedPage) && requestedPage >= 0 && requestedPage <= 1_000_000 ? requestedPage : 0
   const sort = Object.hasOwn(sorts, params.get('sort')) ? params.get('sort') : 'default'
   const { sortBy, order } = sorts[sort]
-  const filters = { page, size: 8, ...(keyword && { keyword }), ...(sortBy && { sortBy, order }) }
+  const appliedFilters = Object.fromEntries(
+    ['brandId', 'minPrice', 'maxPrice', 'minRating']
+      .map((field) => [field, params.get(field)])
+      .filter(([, value]) => value !== null && value !== ''),
+  )
+  const filters = { ...appliedFilters, page, size: 8, ...(keyword && { keyword }), ...(sortBy && { sortBy, order }) }
   const products = useQuery({
     queryKey: queryKeys.products({ ...filters, search: Boolean(keyword) }),
     queryFn: ({ signal }) => keyword ? searchProducts(filters, signal) : getProducts(filters, signal),
   })
-  const { ids, locked, toggle } = useProductSelection()
+  const { ids, locked, isDifferentGroup, toggle } = useProductSelection()
 
   function updateSearch(fields) {
     const next = new URLSearchParams(params)
     for (const [key, value] of Object.entries(fields)) {
-      if (key === 'page' && value === 0) next.delete(key)
+      if (value === '' || (key === 'page' && value === 0)) next.delete(key)
       else next.set(key, value)
     }
     setParams(next)
@@ -57,10 +61,12 @@ export default function CatalogPage() {
         <div className="catalog-toolbar">
           <form className="catalog-toolbar__search" onSubmit={(event) => {
             event.preventDefault()
-            updateSearch({ keyword: String(new FormData(event.currentTarget).get('keyword')).trim(), page: 0 })
+            const nextKeyword = String(new FormData(event.currentTarget).get('keyword')).trim()
+            setSearchKeyword(nextKeyword, { restart: true })
+            updateSearch({ keyword: nextKeyword, page: 0 })
           }}>
             <button type="submit" aria-label="Tìm kiếm"><img src={designAsset('catalog-search.svg')} alt="" /></button>
-            <input key={keyword} name="keyword" type="search" aria-label="Tìm kiếm sản phẩm" defaultValue={keyword} maxLength={255}
+            <input key={keyword} name="keyword" type="search" spellCheck={false} aria-label="Tìm kiếm sản phẩm" defaultValue={keyword} maxLength={MAX_SEARCH_INPUT_LENGTH}
               placeholder="Nhập tên sản phẩm khác" />
           </form>
           <div className="catalog-toolbar__sort">
@@ -76,9 +82,11 @@ export default function CatalogPage() {
               items.length ? <div className="product-grid">
                 {items.map((product) => (
                   <CatalogCard key={product.id} product={product} selected={ids.includes(String(product.id))}
-                    locked={locked} onToggle={toggle} />
+                    locked={locked} differentGroup={isDifferentGroup(product)} onToggle={toggle} />
                 ))}
-              </div> : <p className="ui-status">Không tìm thấy sản phẩm phù hợp.</p>
+              </div> : <p className="ui-status">{products.data?.search?.productGroup
+                ? 'Không có sản phẩm phù hợp với bộ lọc trong nhóm này.'
+                : 'Không tìm thấy sản phẩm phù hợp.'}</p>
             )}
           </QueryContent>
         </div>

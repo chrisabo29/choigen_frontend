@@ -15,7 +15,7 @@ export const currentPassword = z.string().min(1).refine(
 export const newPassword = currentPassword.min(8, 'Mật khẩu mới phải có ít nhất 8 ký tự')
 
 export const registerSchema = z.strictObject({ full_name: fullName, email, password: newPassword })
-export const loginSchema = z.strictObject({ email, password: currentPassword })
+export const loginSchema = z.strictObject({ email, password: currentPassword, rememberMe: z.boolean().default(false) })
 export const verifyEmailSchema = z.strictObject({ email, otp, registrationToken: temporaryToken })
 export const forgotPasswordSchema = z.strictObject({ email })
 export const verifyResetOtpSchema = z.strictObject({ email, otp })

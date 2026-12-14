@@ -23,7 +23,10 @@ export default function LoginPage() {
         <FormField label="Mật khẩu" placeholder="Nhập mật khẩu" type="password" autoComplete="current-password" {...input('password')} />
       </div>
       <div className="auth-card__options">
-        <label title="Thời hạn ghi nhớ phiên theo cấu hình máy chủ"><input type="checkbox" disabled /> Ghi nhớ đăng nhập</label>
+        <label>
+          <input type="checkbox" defaultChecked={false} disabled={form.formState.isSubmitting} {...form.register('rememberMe')} />
+          Ghi nhớ đăng nhập
+        </label>
         <Link to="/forgot-password" state={location.state} className="ui-link">Quên mật khẩu?</Link>
       </div>
     </AuthForm>

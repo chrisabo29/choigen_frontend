@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
-import { Link, useLocation, useMatch } from 'react-router-dom'
+import { Link, matchPath, useLocation, useMatch } from 'react-router-dom'
 import { designAsset } from '../../assets/design.js'
 import { SEARCH_STEP, comparisonSteps, getComparisonStep, getComparisonStepLink, newSearchState } from '../../routes/comparisonFlow.js'
 import { useAuthStore } from '../../stores/authStore.js'
 import { useComparisonStore } from '../../stores/comparisonStore.js'
+
+const accountRoutes = ['/profile', '/login', '/register', '/forgot-password']
 
 export function BrandLogo() {
   return <span className="brand-logo"><img src={designAsset('choigen-logo.png')} alt="ChoiGen" /></span>
@@ -14,7 +16,7 @@ export default function SiteHeader() {
   const location = useLocation()
   const active = getComparisonStep(location)
   const historyActive = useMatch('/history/*')
-  const profileActive = useMatch('/profile')
+  const accountActive = accountRoutes.some((path) => matchPath(path, location.pathname))
   const flow = useComparisonStore((state) => state.flow)
   const authenticated = useAuthStore((state) => state.isAuthenticated)
   const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light')
@@ -64,7 +66,7 @@ export default function SiteHeader() {
           <span className="site-header__icon site-header__icon--history" aria-hidden="true" />
         </Link>
         <Link to={authenticated ? '/profile' : '/login'} className="ui-button-action" aria-label={authenticated ? 'Hồ sơ' : 'Đăng nhập'}
-          aria-current={authenticated && profileActive ? 'page' : undefined}>
+          aria-current={accountActive ? 'location' : undefined}>
           <span className="site-header__icon site-header__icon--account" aria-hidden="true" />
         </Link>
       </div>

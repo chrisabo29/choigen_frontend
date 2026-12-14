@@ -3,8 +3,11 @@ import { Link, Route, Routes } from 'react-router-dom'
 import PagePlaceholder from '../components/common/PagePlaceholder.jsx'
 import MainLayout from '../layouts/MainLayout.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
+import { companyPages, supportPages } from './informationRoutes.js'
 
 const AuthLayout = lazy(() => import('../layouts/AuthLayout.jsx'))
+const AboutPage = lazy(() => import('../pages/information/AboutPage.jsx'))
+const InformationPage = lazy(() => import('../pages/information/InformationPage.jsx'))
 const LoginPage = lazy(() => import('../pages/auth/LoginPage.jsx'))
 const RegisterPage = lazy(() => import('../pages/auth/RegisterPage.jsx'))
 const ForgotPasswordPage = lazy(() => import('../pages/auth/ForgotPasswordPage.jsx'))
@@ -28,6 +31,10 @@ export default function AppRoutes() {
         </Route>
         <Route element={<MainLayout />}>
           <Route index element={<HomePage />} />
+          {[...supportPages, ...companyPages].map(({ id, path, label }) => (
+            <Route key={id} path={path} element={id === 'about' ? <AboutPage />
+              : <InformationPage key={id} page={id} title={label} />} />
+          ))}
           <Route path="products" element={<CatalogPage />} />
           <Route path="products/:id" element={<ProductDetailPage />} />
           <Route path="compare/select" element={<CatalogPage />} />

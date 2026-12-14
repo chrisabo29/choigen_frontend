@@ -12,12 +12,12 @@ export function useComparisonProducts(productIds) {
   })
 }
 
-export function useProductRecommendation(productIds) {
+export function useProductRecommendation(productIds, { staleTime = Infinity } = {}) {
   return useQuery({
     queryKey: ['recommendation', productIds],
     queryFn: ({ signal }) => recommendProducts({ productIds }, signal),
     enabled: productIds.length >= 2,
-    staleTime: Infinity,
+    staleTime,
     retry: false,
   })
 }

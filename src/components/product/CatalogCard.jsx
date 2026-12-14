@@ -4,12 +4,12 @@ import { Link, useLocation } from 'react-router-dom'
 import { queryKeys } from '../../query/queryKeys.js'
 import { getProductListUrl } from '../../routes/comparisonFlow.js'
 import { getProductById } from '../../services/productService.js'
-import { formatPrice } from '../../utils/formatters.js'
+import { formatPrice, formatSalesCount } from '../../utils/formatters.js'
 import { specificationEntries } from '../../utils/productPresentation.js'
 import Button from '../common/Button.jsx'
 import ProductImage from './ProductImage.jsx'
 
-export default function CatalogCard({ product, selected, locked, onToggle }) {
+export default function CatalogCard({ product, selected, locked, differentGroup, onToggle, showBrandAndSales = false }) {
   const location = useLocation()
   const specs = product.specifications ?? product.productSpec?.specifications
   const rating = product.average_rating ?? product.productRating?.average_rating
@@ -22,6 +22,9 @@ export default function CatalogCard({ product, selected, locked, onToggle }) {
     .filter(([, value]) => typeof value === 'number' || (typeof value === 'string' && value.trim()))
     .slice(0, 2)
   const score = Number(rating ?? details?.productRating?.average_rating)
+  const brand = product.brand?.name ?? details?.brand?.name
+  const sales = showBrandAndSales ? formatSalesCount(product.sales_count) : null
+  const brandAndSales = showBrandAndSales && [brand, sales === null ? null : sales + ' lượt bán'].filter(Boolean).join(' · ')
   return (
     <article className="catalog-card catalog-card--selection" data-selected={selected}>
       <Link to={`/products/${product.id}`} state={{ from: getProductListUrl(location) }}
@@ -39,6 +42,7 @@ export default function CatalogCard({ product, selected, locked, onToggle }) {
                 </span>
               )}
             </div>
+            {brandAndSales && <small className="ui-hint">{brandAndSales}</small>}
           </div>
         </div>
         <ul className="catalog-card__features" aria-hidden={features.length === 0 ? true : undefined}>
@@ -53,9 +57,9 @@ export default function CatalogCard({ product, selected, locked, onToggle }) {
           })}
         </ul>
       </Link>
-      <Button variant={selected ? 'outline' : 'primary'} aria-pressed={selected} disabled={locked && !selected}
+      <Button variant={selected ? 'outline' : 'primary'} aria-pressed={selected} disabled={!selected && (locked || differentGroup)}
         onClick={() => onToggle(product)} className="catalog-card__button">
-        {selected ? 'Bỏ chọn sản phẩm' : 'Chọn để so sánh'}
+        {selected ? 'Bỏ chọn sản phẩm' : differentGroup ? 'Khác nhóm so sánh' : 'Chọn để so sánh'}
       </Button>
     </article>
   )

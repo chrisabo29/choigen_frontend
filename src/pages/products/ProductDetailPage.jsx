@@ -9,7 +9,7 @@ import CatalogCard from '../../components/product/CatalogCard.jsx'
 import ProductImage from '../../components/product/ProductImage.jsx'
 import RatingSummary from '../../components/product/RatingSummary.jsx'
 import { queryKeys } from '../../query/queryKeys.js'
-import { getProductById, searchProducts } from '../../services/productService.js'
+import { getProductById, getRelatedProducts } from '../../services/productService.js'
 import { useProductSelection } from '../../hooks/useProductSelection.js'
 import { useStartComparison } from '../../hooks/useStartComparison.js'
 import { getProductListUrl } from '../../routes/comparisonFlow.js'
@@ -21,8 +21,8 @@ import { mysqlIdSchema } from '../../utils/validators.js'
 
 function RelatedProducts({ id, group, selection }) {
   const related = useQuery({
-    queryKey: ['products', 'related', group],
-    queryFn: ({ signal }) => searchProducts({ keyword: group, size: 4 }, signal),
+    queryKey: ['products', 'related', String(id)],
+    queryFn: ({ signal }) => getRelatedProducts(id, signal),
   })
   const viewAll = '/compare/select?' + new URLSearchParams({ keyword: group })
   return (
@@ -30,16 +30,14 @@ function RelatedProducts({ id, group, selection }) {
       <header><div><h2>Sản phẩm liên quan</h2><p>Khám phá thêm {group.toLowerCase()} để tìm lựa chọn phù hợp.</p></div>
         <Link to={viewAll} className="ui-link">Xem tất cả sản phẩm</Link>
       </header>
-      <QueryContent query={related}>
-        {({ items }) => {
-          const products = items.filter((product) => String(product.id) !== String(id)).slice(0, 3)
-          return products.length > 0 ? (
-            <div className="detail-related__grid">
-              {products.map((product) => <CatalogCard key={product.id} product={product}
-                selected={selection.ids.includes(String(product.id))} locked={selection.locked} onToggle={selection.toggle} />)}
-            </div>
-          ) : <p className="ui-status">Chưa có sản phẩm liên quan.</p>
-        }}
+      <QueryContent query={related} empty="Chưa có sản phẩm liên quan.">
+        {({ items }) => (
+          <div className="detail-related__grid">
+            {items.map((product) => <CatalogCard key={product.id} product={product} showBrandAndSales
+              selected={selection.ids.includes(String(product.id))} locked={selection.locked}
+              differentGroup={selection.isDifferentGroup(product)} onToggle={selection.toggle} />)}
+          </div>
+        )}
       </QueryContent>
     </section>
   )
@@ -50,6 +48,7 @@ function ProductDetail({ product }) {
   const count = selection.ids.length
   const comparison = useStartComparison(selection.ids)
   const selected = selection.ids.includes(String(product.id))
+  const differentGroup = selection.isDifferentGroup(product)
   const rating = product.productRating
   const average = Number(rating?.average_rating ?? 0)
   const brand = product.brand?.name
@@ -79,8 +78,8 @@ function ProductDetail({ product }) {
           {sales !== null && <p className="detail-product__sales">Tổng số lượt bán: <strong>{sales}</strong></p>}
           <div className="detail-product__actions">
             <Button variant={selected ? 'outline' : 'primary'} aria-pressed={selected}
-              disabled={selection.locked && !selected} onClick={() => toggleProduct(product)}>
-              {selected ? 'Bỏ chọn sản phẩm' : 'Chọn để so sánh'}
+              disabled={!selected && (selection.locked || differentGroup)} onClick={() => toggleProduct(product)}>
+              {selected ? 'Bỏ chọn sản phẩm' : differentGroup ? 'Khác nhóm so sánh' : 'Chọn để so sánh'}
             </Button>
             <button type="button" className="detail-product__compare" title={compareLabel}
               aria-label={`${compareLabel} (${count}/${MAX_COMPARISON_PRODUCTS} sản phẩm đã chọn)`}

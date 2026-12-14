@@ -30,8 +30,9 @@ export async function login(payload) {
 
 export function logout() {
   return runCookieChange(async () => {
+    const result = await post('logout')
     useAuthStore.getState().clearAuth()
-    return post('logout')
+    return result
   })
 }
 

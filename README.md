@@ -13,7 +13,7 @@ Có thể sao chép [.env.example](.env.example) thành `.env` để cấu hình
 | Biến | Mục đích |
 |---|---|
 | `VITE_API_BASE_URL` | URL có prefix `/api/v1`. Mặc định dev là `http://localhost:5000/api/v1`; bản build dùng `/api/v1` trên cùng origin. |
-| `VITE_SUPPORT_EMAIL`, `VITE_SUPPORT_PHONE` | Thông tin hỗ trợ công khai hiển thị trong footer nếu có. |
+| `VITE_FACEBOOK_URL`, `VITE_YOUTUBE_URL`, `VITE_INSTAGRAM_URL`, `VITE_GITHUB_URL` | URL công khai của các kênh mạng xã hội ở footer. |
 
 Giá trị `VITE_*` đi vào bundle và chỉ nên chứa thông tin công khai.
 
@@ -28,6 +28,15 @@ Giá trị `VITE_*` đi vào bundle và chỉ nên chứa thông tin công khai.
 | `src/assets/`, `public/fonts/` | Favicon, logo, icon và Be Vietnam Pro với các font weight 400, 500, 600, 700. |
 
 Ảnh sản phẩm và banner lấy từ API. Asset trong `src/assets/figma/` được tham chiếu từ component qua `designAsset()` hoặc từ CSS.
+
+## Các trang thông tin trong footer
+
+| Nhóm | Đường dẫn |
+|---|---|
+| Liên hệ | `/feedback`, `/report-bug`, `/guide`, `/faq` |
+| Về chúng tôi | `/about`, `/terms`, `/privacy` |
+
+Phản hồi và báo cáo lỗi chỉ xem trước nội dung trong giao diện.
 
 ## Kiểm tra và xây dựng
 

@@ -16,6 +16,10 @@ const initialFlow = {
   draft: null,
 }
 
+function canSelectGroup(product, first) {
+  return typeof product?.product_group === 'string' && (!first || product.product_group === first.product_group)
+}
+
 function updateSelection(state, products) {
   const selection = selectionState(products)
   const changed = selection.selectedProductIds.join(',') !== state.selectedProductIds.join(',')
@@ -59,16 +63,16 @@ export const useComparisonStore = create((set, get) => ({
   },
   setDecisionDraft: (draft) => set((state) => ({ flow: { ...state.flow, draft } })),
   searchKeyword: '',
-  setSearchKeyword: (keyword) => {
-    const searchKeyword = keyword.trim().normalize('NFC').toLocaleLowerCase('vi')
-    if (searchKeyword !== get().searchKeyword) {
+  setSearchKeyword: (keyword, { restart = false } = {}) => {
+    const searchKeyword = keyword.trim().normalize('NFC')
+    if (restart || searchKeyword !== get().searchKeyword) {
       set((state) => ({ searchKeyword, ...updateSelection(state, []) }))
     }
   },
   addProduct: (product) => {
     const id = mysqlIdSchema.safeParse(product?.id)
     const { selectedProducts, selectedProductIds } = get()
-    if (!id.success || selectedProducts.length >= MAX_COMPARISON_PRODUCTS
+    if (!id.success || !canSelectGroup(product, selectedProducts[0]) || selectedProducts.length >= MAX_COMPARISON_PRODUCTS
       || selectedProductIds.includes(id.data)) return false
 
     set((state) => updateSelection(state, [...selectedProducts, { ...product, id: id.data }]))
@@ -82,9 +86,11 @@ export const useComparisonStore = create((set, get) => ({
   clearProducts: () => set((state) => updateSelection(state, [])),
   setProducts: (products) => {
     const selection = new Map()
+    let first
     for (const product of products) {
       const id = mysqlIdSchema.safeParse(product?.id)
-      if (id.success && !selection.has(id.data)) {
+      if (id.success && canSelectGroup(product, first) && !selection.has(id.data)) {
+        first ??= product
         selection.set(id.data, { ...product, id: id.data })
       }
       if (selection.size === MAX_COMPARISON_PRODUCTS) break
