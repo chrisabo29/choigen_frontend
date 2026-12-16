@@ -1,54 +1,38 @@
 # CHOIGEN Frontend
 
-Ứng dụng React cho danh mục, so sánh và đề xuất sản phẩm. Frontend dùng Vite, React Router, Axios, TanStack Query, Zustand, React Hook Form, Zod, Tailwind CSS và CSS riêng theo màn hình.
+Ứng dụng web giúp người dùng tìm sản phẩm trong danh mục, đối chiếu 2–4 sản phẩm cùng nhóm và xem thứ hạng đề xuất. Frontend trình bày dữ liệu từ [Backend Express](../backend/README.md). Việc mua hàng và thanh toán thuộc quy trình của bên bán.
 
-## Chạy cục bộ
+## Công nghệ
 
-1. Chuẩn bị MySQL, Redis và Backend theo [hướng dẫn Backend](../backend/README.md).
-2. Trong `frontend`, dùng Node.js 24 rồi chạy `npm ci` và `npm run dev`.
-3. Mở URL Vite hiển thị. Với cổng mặc định, đặt `FRONTEND_ORIGIN=http://localhost:5173` trong môi trường Backend. Cập nhật giá trị này nếu Vite mở cổng khác.
-
-Có thể sao chép [.env.example](.env.example) thành `.env` để cấu hình khi cần.
-
-| Biến | Mục đích |
+| Công nghệ | Vai trò trong CHOIGEN |
 |---|---|
-| `VITE_API_BASE_URL` | URL có prefix `/api/v1`. Mặc định dev là `http://localhost:5000/api/v1`; bản build dùng `/api/v1` trên cùng origin. |
-| `VITE_FACEBOOK_URL`, `VITE_YOUTUBE_URL`, `VITE_INSTAGRAM_URL`, `VITE_GITHUB_URL` | URL công khai của các kênh mạng xã hội ở footer. |
+| React 19, React DOM, Vite 8 | Kết xuất SPA, tải module theo trang và đóng gói tài nguyên tĩnh vào `dist/`. |
+| React Router DOM 7 | Điều hướng theo URL, layout lồng nhau và bảo vệ route hồ sơ, lịch sử. |
+| Zustand 5 | Phiên đăng nhập, danh sách lựa chọn và tiến độ các bước so sánh. |
+| TanStack Query 5, Axios | Cache dữ liệu API, mutation, gửi Bearer JWT, làm mới phiên và thử lại theo quy tắc từng yêu cầu. |
+| React Hook Form, Zod | Quản lý trường nhập, kiểm tra dữ liệu và hiển thị lỗi cục bộ hoặc lỗi trường từ API. |
+| Tailwind CSS 4, CSS, Lucide | Tiện ích bố cục, token giao diện sáng/tối và biểu tượng. Be Vietnam Pro được phục vụ từ `public/fonts/`. |
 
-Giá trị `VITE_*` đi vào bundle và chỉ nên chứa thông tin công khai.
+## Bắt đầu
 
-## Cấu trúc
-
-| Thư mục | Vai trò |
-|---|---|
-| `src/routes/`, `src/layouts/`, `src/pages/` | Route React, layout, màn hình danh mục, xác thực, hồ sơ và lịch sử. |
-| `src/components/`, `src/styles/` | Thành phần dùng chung, token, Light Mode và Dark Mode. |
-| `src/services/`, `src/schemas/` | Client HTTP và validation Zod. |
-| `src/stores/`, `src/query/`, `src/hooks/` | Trạng thái phiên, luồng so sánh, truy vấn và cập nhật cache. |
-| `src/assets/`, `public/fonts/` | Favicon, logo, icon và Be Vietnam Pro với các font weight 400, 500, 600, 700. |
-
-Ảnh sản phẩm và banner lấy từ API. Asset trong `src/assets/figma/` được tham chiếu từ component qua `designAsset()` hoặc từ CSS.
-
-## Các trang thông tin trong footer
-
-| Nhóm | Đường dẫn |
-|---|---|
-| Liên hệ | `/feedback`, `/report-bug`, `/guide`, `/faq` |
-| Về chúng tôi | `/about`, `/terms`, `/privacy` |
-
-Phản hồi và báo cáo lỗi chỉ xem trước nội dung trong giao diện.
-
-## Kiểm tra và xây dựng
+Dùng Node.js 24 và npm. Khởi động [Backend, MySQL và Redis](../backend/README.md#chạy-cục-bộ). Sao chép [mẫu biến môi trường](.env.example) thành `.env` và đặt `VITE_API_BASE_URL=http://localhost:5000/api/v1` khi Vite và Backend chạy ở hai cổng khác nhau. Với cổng Vite mặc định, giá trị CORS ở Backend là `FRONTEND_ORIGIN=http://localhost:5173`. Dùng cùng hostname trong cả hai URL.
 
 ```sh
-npm run lint
-npm run build
+npm ci
+npm run dev
 ```
 
-`npm run build` tạo `dist/`. `npm run preview` phục vụ bản build để xem cục bộ. Cấu hình URL API và CORS phù hợp nếu muốn dùng API cùng bản preview. Xem [hướng dẫn deploy](../backend/docs/DEPLOYMENT.md) cho reverse proxy, SPA fallback và cookie HTTPS.
+Mở URL Vite in ra. Để tạo và xem bản production cục bộ, chạy `npm run build` rồi `npm run preview`. Nếu gọi Backend trực tiếp từ preview, cập nhật origin Backend theo địa chỉ preview. Khi để trống `VITE_API_BASE_URL`, Axios gọi `/api/v1` trên origin của trang. [Cấu hình môi trường và triển khai Vercel](docs/DEPLOYMENT.md)
 
-## Tài liệu
+## Tra cứu theo nhiệm vụ
 
-- [Tích hợp theo màn hình](docs/FRONTEND_INTEGRATION_GUIDE.md)
-- [API và ví dụ](docs/API_DOCUMENTATION.md)
-- [Nghiệp vụ](docs/BUSINESS_RULES.md) và [schema MySQL](docs/DATABASE_SCHEMA.md)
+| Cần tra cứu | Tài liệu |
+|---|---|
+| Cấu trúc mã, route, component, quản lý phiên và cache | [Kiến trúc và tích hợp](docs/FRONTEND_INTEGRATION_GUIDE.md) |
+| Yêu cầu chức năng, các bước và trạng thái giao diện | [Nghiệp vụ Frontend](docs/BUSINESS_RULES.md) |
+| API sử dụng theo màn hình, ví dụ | [Tích hợp API](docs/API_DOCUMENTATION.md) |
+| Kiểu ID, giá, thông số, điểm và lịch sử | [Mô hình dữ liệu giao diện](docs/DATABASE_SCHEMA.md) |
+| Kiểm thử bàn giao | [Ma trận kiểm thử Frontend](docs/TESTING.md) |
+| Cấu hình runtime, build, Vercel và lỗi thường gặp | [Triển khai Frontend](docs/DEPLOYMENT.md) |
+
+Các liên kết chéo giữa Frontend và Backend dùng cấu trúc hai checkout cùng cấp.

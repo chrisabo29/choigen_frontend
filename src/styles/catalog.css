@@ -567,6 +567,12 @@
   .top-selling-section {
     margin-block-start: 76px;
   }
+  .top-selling-section .category-grid {
+    grid-template-columns: repeat(4, minmax(0, 200px));
+  }
+  .top-selling-section .category-grid > li:nth-child(n+5) {
+    display: none;
+  }
   .catalog-card__title {
     grid-template-columns: 74px minmax(0, 1fr);
   }
