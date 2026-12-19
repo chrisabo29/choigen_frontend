@@ -1,38 +1,47 @@
-# CHOIGEN Frontend
+# CHOIGEN · Frontend
 
-Ứng dụng web giúp người dùng tìm sản phẩm trong danh mục, đối chiếu 2–4 sản phẩm cùng nhóm và xem thứ hạng đề xuất. Frontend trình bày dữ liệu từ [Backend Express](../backend/README.md). Việc mua hàng và thanh toán thuộc quy trình của bên bán.
+Khi nhiều sản phẩm cùng loại có giá và đánh giá khác nhau, người mua cần biết lựa chọn nào phù hợp với mình. Trong đồ án CHOIGEN, nhóm xây dựng giao diện để người dùng thu hẹp danh sách, đối chiếu thông số và xem gợi ý từ dữ liệu có sẵn.
 
-## Công nghệ
+## Trải nghiệm sản phẩm
 
-| Công nghệ | Vai trò trong CHOIGEN |
+1. **Tìm kiếm** trên trang chủ bằng tên nhóm, từ khóa hoặc liên kết Shopee đã có trong danh mục. Bạn cũng có thể khám phá các nhóm bán chạy.
+2. **Chọn lọc** bằng cách sắp xếp theo giá hoặc đánh giá. Mở trang chi tiết để xem thông số, đánh giá tổng hợp và sản phẩm liên quan.
+3. **So sánh** từ 2 đến 4 sản phẩm khác nhau trong cùng một nhóm. Đọc bảng đối chiếu rồi bấm **Giúp tôi quyết định** để xem thứ hạng dựa trên giá, đánh giá và lượt bán.
+4. **Lưu đề xuất** sau khi đăng nhập. Bạn có thể thêm ghi chú, xem lại hoặc xóa kết quả trong lịch sử.
+
+Khách có thể thử ba bước đầu. Phần tài khoản hỗ trợ đăng ký qua OTP email, đăng nhập, sửa họ tên, đổi và đặt lại mật khẩu. Biểu mẫu phản hồi và báo lỗi hiện chỉ cho xem trước nội dung.
+
+## Công nghệ và cấu trúc
+
+Nhóm dùng React 19, Vite và Tailwind CSS để xây dựng giao diện. React Router điều hướng giữa các trang. Axios và TanStack Query tải dữ liệu, Zustand quản lý trạng thái, React Hook Form và Zod kiểm tra biểu mẫu.
+
+| Trong `src/` | Nội dung |
 |---|---|
-| React 19, React DOM, Vite 8 | Kết xuất SPA, tải module theo trang và đóng gói tài nguyên tĩnh vào `dist/`. |
-| React Router DOM 7 | Điều hướng theo URL, layout lồng nhau và bảo vệ route hồ sơ, lịch sử. |
-| Zustand 5 | Phiên đăng nhập, danh sách lựa chọn và tiến độ các bước so sánh. |
-| TanStack Query 5, Axios | Cache dữ liệu API, mutation, gửi Bearer JWT, làm mới phiên và thử lại theo quy tắc từng yêu cầu. |
-| React Hook Form, Zod | Quản lý trường nhập, kiểm tra dữ liệu và hiển thị lỗi cục bộ hoặc lỗi trường từ API. |
-| Tailwind CSS 4, CSS, Lucide | Tiện ích bố cục, token giao diện sáng/tối và biểu tượng. Be Vietnam Pro được phục vụ từ `public/fonts/`. |
+| `pages/`, `layouts/`, `components/` | Màn hình, bố cục và thành phần dùng chung |
+| `routes/`, `stores/` | Đường dẫn, phiên đăng nhập và lựa chọn hiện tại |
+| `services/`, `hooks/`, `query/` | Kết nối API và quản lý dữ liệu đã tải |
+| `schemas/`, `styles/`, `assets/` | Quy tắc nhập liệu, kiểu hiển thị và hình ảnh |
 
-## Bắt đầu
+## Chạy trên máy cá nhân
 
-Dùng Node.js 24 và npm. Khởi động [Backend, MySQL và Redis](../backend/README.md#chạy-cục-bộ). Sao chép [mẫu biến môi trường](.env.example) thành `.env` và đặt `VITE_API_BASE_URL=http://localhost:5000/api/v1` khi Vite và Backend chạy ở hai cổng khác nhau. Với cổng Vite mặc định, giá trị CORS ở Backend là `FRONTEND_ORIGIN=http://localhost:5173`. Dùng cùng hostname trong cả hai URL.
+Chuẩn bị Node.js 24 và npm. Khởi tạo Database rồi chạy [Backend](https://github.com/chrisabo29/choigen_backend) trên cổng 5000. Trong thư mục Frontend, mở PowerShell và chạy lệnh sau. Chỉ sao chép tệp mẫu nếu chưa có `.env`.
 
-```sh
+```powershell
 npm ci
-npm run dev
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Mở URL Vite in ra. Để tạo và xem bản production cục bộ, chạy `npm run build` rồi `npm run preview`. Nếu gọi Backend trực tiếp từ preview, cập nhật origin Backend theo địa chỉ preview. Khi để trống `VITE_API_BASE_URL`, Axios gọi `/api/v1` trên origin của trang. [Cấu hình môi trường và triển khai Vercel](docs/DEPLOYMENT.md)
+Thêm hoặc bỏ dấu `#` trước dòng sau trong `.env`.
 
-## Tra cứu theo nhiệm vụ
+```dotenv
+VITE_API_BASE_URL=http://localhost:5000/api/v1
+```
 
-| Cần tra cứu | Tài liệu |
-|---|---|
-| Cấu trúc mã, route, component, quản lý phiên và cache | [Kiến trúc và tích hợp](docs/FRONTEND_INTEGRATION_GUIDE.md) |
-| Yêu cầu chức năng, các bước và trạng thái giao diện | [Nghiệp vụ Frontend](docs/BUSINESS_RULES.md) |
-| API sử dụng theo màn hình, ví dụ | [Tích hợp API](docs/API_DOCUMENTATION.md) |
-| Kiểu ID, giá, thông số, điểm và lịch sử | [Mô hình dữ liệu giao diện](docs/DATABASE_SCHEMA.md) |
-| Kiểm thử bàn giao | [Ma trận kiểm thử Frontend](docs/TESTING.md) |
-| Cấu hình runtime, build, Vercel và lỗi thường gặp | [Triển khai Frontend](docs/DEPLOYMENT.md) |
+Chạy `npm run dev`, mở [trang chủ](http://localhost:5173) và thử tìm **Áo** với dữ liệu mẫu. Nếu Vite đổi cổng, cập nhật `FRONTEND_ORIGIN` ở Backend cho khớp rồi khởi động lại.
 
-Các liên kết chéo giữa Frontend và Backend dùng cấu trúc hai checkout cùng cấp.
+## Tài liệu liên quan
+
+[Hướng dẫn tích hợp](docs/FRONTEND_INTEGRATION_GUIDE.md) · [Kiểm tra giao diện](docs/TESTING.md) · [Triển khai](docs/DEPLOYMENT.md)
+
+- [Backend](https://github.com/chrisabo29/choigen_backend) cung cấp API cho giao diện.
+- **Database** · Cần bổ sung URL GitHub. Thư mục `database` hiện chưa cấu hình Git remote.

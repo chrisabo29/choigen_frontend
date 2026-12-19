@@ -1,10 +1,10 @@
-# API sử dụng từ Frontend
+# API theo màn hình
 
-Base URL lấy từ `VITE_API_BASE_URL` hoặc `/api/v1` trên origin hiện tại. Axios bật `withCredentials`, timeout 20 giây và trả `data` từ envelope. Các thành phần giao diện nhận lỗi qua `ApiError`, gồm `status`, `errors` và `retryAfter` nếu server cung cấp. Hợp đồng đầy đủ và ví dụ của từng route được duy trì ở [Backend](../../backend/docs/API_DOCUMENTATION.md). [Ví dụ JSON tại Frontend](API_EXAMPLES.json)
+Các đường dẫn tính từ `VITE_API_BASE_URL`. Nếu bỏ trống, ứng dụng gọi `/api/v1` trên cùng địa chỉ với giao diện. Axios gửi kèm cookie và lấy phần `data` khi yêu cầu thành công.
 
-| Màn hình hoặc dịch vụ | Request tương đối với Base URL | Dùng kết quả |
+| Màn hình hoặc dịch vụ | Yêu cầu | Dùng kết quả |
 |---|---|---|
-| Trang chủ, thẻ giới thiệu xác thực | `GET /products/top-selling-categories`, `GET /products/top-selling-categories/:categoryName` | Hiển thị nhóm và một sản phẩm bán chạy của từng nhóm. Auth rút gọn số thẻ. |
+| Trang chủ, thẻ giới thiệu xác thực | `GET /products/top-selling-categories`, `GET /products/top-selling-categories/:categoryName` | Hiển thị nhóm và một sản phẩm bán chạy của từng nhóm. |
 | `/products`, `/compare/select` | `GET /products` hoặc `GET /products/search`, `GET /brand-ads?placement=CatalogPage` | `items`, `pagination`, `search` nếu tìm kiếm. Banner trả mảng trực tiếp. |
 | `/products/:id` và thẻ cần bổ sung dữ liệu | `GET /products/:id`, `GET /products/:id/related?size=3`, `GET /brand-ads?placement=ProductDetailPage` | Chi tiết gộp thông số và đánh giá, danh sách liên quan và banner. |
 | Xác nhận lựa chọn | `POST /comparisons/validate` | Body `{productIds}`, xác nhận có thể mở bước so sánh. |
@@ -17,4 +17,4 @@ Base URL lấy từ `VITE_API_BASE_URL` hoặc `/api/v1` trên origin hiện t�
 | `/forgot-password` | `POST /auth/forgot-password`, `POST /auth/verify-reset-otp`, `POST /auth/reset-password` | Giữ reset token trong state của luồng trước khi gửi mật khẩu mới. |
 | Các route thông tin của Footer | Dữ liệu tĩnh hoặc biểu mẫu xem trước trong React | Nội dung không qua dịch vụ HTTP riêng. |
 
-`useApiForm` gắn lỗi Joi có đường dẫn `body.<field>` vào trường biểu mẫu đã đăng ký. `QueryContent` hiển thị lỗi đọc và nút **Thử lại**; các màn hình có thể cung cấp trạng thái rỗng riêng. Khi hiển thị lỗi hết quyền hoặc hết phiên, quy tắc chuyển trang do [kiến trúc xác thực Frontend](FRONTEND_INTEGRATION_GUIDE.md#phiên-và-bảo-vệ-route) quyết định.
+[Ví dụ JSON](API_EXAMPLES.json) · [Tham số và mã lỗi ở Backend](https://github.com/chrisabo29/choigen_backend/blob/main/docs/API_DOCUMENTATION.md)
